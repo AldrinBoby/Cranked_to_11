@@ -1,11 +1,15 @@
 extends CharacterBody2D
-var A = preload("res://scenes/1a.tscn").instantiate()
-var B = preload("res://scenes/1b.tscn").instantiate()
+@onready var b: CharacterBody2D = $"../1b"
+@onready var a: CharacterBody2D = $"../1a"
+
+
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
+var split = false
 
-
+@onready var slin: CharacterBody2D = $"."
 @onready var apir: Marker2D = $apir
+@onready var bmark: Marker2D = $bmark
 
 
 func _physics_process(delta: float) -> void:
@@ -20,14 +24,28 @@ func _physics_process(delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction := Input.get_axis("ui_left", "ui_right")
-	if Input.is_action_just_pressed("l"):
+	if Input.is_action_just_pressed("l") and !split:
+		split=true
+		
 		$AnimatedSprite2D.play("split")
 		await $AnimatedSprite2D.animation_finished
-		$".".hide()
-		get_parent().add_child(A)
-		get_parent().add_child(B)
-		A.global_position = apir.global_position
-		B.global_position = apir.global_position
+		slin.hide()
+		$CollisionShape2D.set_deferred("disabled",true)
+		a.global_position = apir.global_position
+		b.global_position = apir.global_position
+
+	if a.global_position.distance_to(b.global_position) <= 60 and Input.is_action_just_pressed("l") and split:
+		split= false
+		slin.show()
+		global_position = a.global_position
+		$CollisionShape2D.set_deferred("disabled",false)
+		a.global_position = Vector2(10000,1000)
+		b.global_position = Vector2(13000,1000)
+		$AnimatedSprite2D.play_backwards("split")
+		await $AnimatedSprite2D.animation_finished
+
+
+	print(split)
 	if direction:
 		velocity.x = direction * SPEED
 	else:

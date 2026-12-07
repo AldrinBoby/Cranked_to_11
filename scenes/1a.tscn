@@ -11,6 +11,7 @@ region = Rect2(1689, 34, 31, 66)
 height = 66.0
 
 [node name="1a" type="CharacterBody2D" unique_id=1992201572]
+position = Vector2(-30237, 65252)
 script = ExtResource("1_qblp6")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=371894291]

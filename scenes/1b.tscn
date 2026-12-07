@@ -11,6 +11,7 @@ region = Rect2(1596, 30, 31, 70)
 height = 66.0
 
 [node name="1b" type="CharacterBody2D" unique_id=261175889]
+position = Vector2(19893, 17950)
 script = ExtResource("1_enxl8")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=357665016]
@@ -20,3 +21,5 @@ texture = SubResource("AtlasTexture_uvdhw")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1656161756]
 position = Vector2(15, 2)
 shape = SubResource("CapsuleShape2D_gj32w")
+
+[node name="bmark" type="Marker2D" parent="." unique_id=1913809673]
