@@ -7,8 +7,8 @@
 atlas = ExtResource("2_5pl77")
 region = Rect2(1689, 34, 31, 66)
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gj32w"]
-height = 66.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_014kd"]
+size = Vector2(20, 64)
 
 [node name="1a" type="CharacterBody2D" unique_id=1992201572]
 position = Vector2(-30237, 65252)
@@ -19,5 +19,5 @@ position = Vector2(-24, 3)
 texture = SubResource("AtlasTexture_b0vqq")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1398777589]
-position = Vector2(-17, 3)
-shape = SubResource("CapsuleShape2D_gj32w")
+position = Vector2(-19, 4)
+shape = SubResource("RectangleShape2D_014kd")

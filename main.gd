@@ -23,8 +23,8 @@ func _physics_process(delta: float) -> void:
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
-	var direction := Input.get_axis("ui_left", "ui_right")
-	if Input.is_action_just_pressed("l") and !split:
+	var direction := Input.get_axis("a", "d")
+	if Input.is_action_just_pressed("e") and !split:
 		split=true
 		
 		$AnimatedSprite2D.play("split")
@@ -34,7 +34,7 @@ func _physics_process(delta: float) -> void:
 		a.global_position = apir.global_position
 		b.global_position = apir.global_position
 
-	if a.global_position.distance_to(b.global_position) <= 60 and Input.is_action_just_pressed("l") and split:
+	if a.global_position.distance_to(b.global_position) <= 60 and Input.is_action_just_pressed("e") and split:
 		split= false
 		slin.show()
 		global_position = a.global_position
@@ -44,11 +44,14 @@ func _physics_process(delta: float) -> void:
 		$AnimatedSprite2D.play_backwards("split")
 		await $AnimatedSprite2D.animation_finished
 
-
 	print(split)
 	if direction:
 		velocity.x = direction * SPEED
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
+	if direction == 1:
+		$AnimatedSprite2D.flip_h = false
+	elif direction == -1:
+		$AnimatedSprite2D.flip_h = true
 
 	move_and_slide()

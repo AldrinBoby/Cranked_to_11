@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://chykqfu21lyb3"]
 
+[ext_resource type="Script" uid="uid://bqlur5r1kxx3i" path="res://scripts/start.gd" id="1_kdmts"]
 [ext_resource type="Texture2D" uid="uid://bfooxawsxo4yt" path="res://assets/menu/logo.png" id="1_u80x2"]
 [ext_resource type="Texture2D" uid="uid://cst56sofxkkv4" path="res://assets/menu/menu.png" id="2_bodal"]
 [ext_resource type="Texture2D" uid="uid://k8q8teqm8tma" path="res://assets/menu/menupressed.png" id="3_bodal"]
@@ -31,6 +32,7 @@ region = Rect2(90.09927, 681.52075, 246.88434, 199.93347)
 [node name="start" type="Control" unique_id=298485897]
 layout_mode = 3
 anchors_preset = 0
+script = ExtResource("1_kdmts")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1327686976]
 layout_mode = 0
@@ -70,3 +72,5 @@ offset_bottom = 259.0
 scale = Vector2(0.5321902, 0.5321902)
 texture_normal = SubResource("AtlasTexture_gj32w")
 texture_pressed = SubResource("AtlasTexture_b0vqq")
+
+[connection signal="pressed" from="VBoxContainer/TextureButton" to="." method="_on_texture_button_pressed"]
