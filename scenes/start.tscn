@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://chykqfu21lyb3"]
+
+[ext_resource type="Texture2D" uid="uid://bfooxawsxo4yt" path="res://assets/menu/logo.png" id="1_u80x2"]
+[ext_resource type="Texture2D" uid="uid://cst56sofxkkv4" path="res://assets/menu/menu.png" id="2_bodal"]
+[ext_resource type="Texture2D" uid="uid://k8q8teqm8tma" path="res://assets/menu/menupressed.png" id="3_bodal"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uvdhw"]
+atlas = ExtResource("2_bodal")
+region = Rect2(113, 100.90376, 693.00024, 241.09624)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kdmts"]
+atlas = ExtResource("3_bodal")
+region = Rect2(138.71802, 132.45856, 717.5532, 218.25641)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_da1iy"]
+atlas = ExtResource("2_bodal")
+region = Rect2(129.38818, 369.70218, 736.1046, 259.63376)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y16t7"]
+atlas = ExtResource("3_bodal")
+region = Rect2(131.90735, 447.32388, 776.0482, 208.27768)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gj32w"]
+atlas = ExtResource("2_bodal")
+region = Rect2(85.593506, 635.5233, 251.77899, 228.24951)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b0vqq"]
+atlas = ExtResource("3_bodal")
+region = Rect2(90.09927, 681.52075, 246.88434, 199.93347)
+
+[node name="start" type="Control" unique_id=298485897]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1327686976]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(2.8878452e-07, 0.75632674, 0.02130036, 1)
+
+[node name="Logo" type="Sprite2D" parent="." unique_id=828034466]
+position = Vector2(691, 170)
+scale = Vector2(0.82531255, 0.6959999)
+texture = ExtResource("1_u80x2")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=125296510]
+layout_mode = 0
+offset_left = 374.0
+offset_top = 287.00003
+offset_right = 1067.0
+offset_bottom = 528.0
+scale = Vector2(0.6246592, 0.6246592)
+
+[node name="TextureButton" type="TextureButton" parent="VBoxContainer" unique_id=1040119994]
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_uvdhw")
+texture_pressed = SubResource("AtlasTexture_kdmts")
+
+[node name="TextureButton2" type="TextureButton" parent="VBoxContainer" unique_id=1891637729]
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_da1iy")
+texture_pressed = SubResource("AtlasTexture_y16t7")
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=1380760839]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 31.0
+offset_right = 286.0
+offset_bottom = 259.0
+scale = Vector2(0.5321902, 0.5321902)
+texture_normal = SubResource("AtlasTexture_gj32w")
+texture_pressed = SubResource("AtlasTexture_b0vqq")

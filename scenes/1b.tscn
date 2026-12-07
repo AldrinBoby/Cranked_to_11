@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dl8ns0ag6fywo"]
+
+[ext_resource type="Script" uid="uid://c3sy7046rblcs" path="res://scripts/1b.gd" id="1_enxl8"]
+[ext_resource type="Texture2D" uid="uid://c38q8rmxmndtn" path="res://assets/mainchar/slime.png" id="2_dftia"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uvdhw"]
+atlas = ExtResource("2_dftia")
+region = Rect2(1596, 30, 31, 70)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gj32w"]
+height = 66.0
+
+[node name="1b" type="CharacterBody2D" unique_id=261175889]
+script = ExtResource("1_enxl8")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=357665016]
+position = Vector2(12, 1)
+texture = SubResource("AtlasTexture_uvdhw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1656161756]
+position = Vector2(15, 2)
+shape = SubResource("CapsuleShape2D_gj32w")
