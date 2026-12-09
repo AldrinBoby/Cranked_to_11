@@ -3,6 +3,14 @@
 [ext_resource type="Script" uid="uid://b34un4vdbr7e8" path="res://main.gd" id="1_0wfyh"]
 [ext_resource type="Texture2D" uid="uid://c38q8rmxmndtn" path="res://assets/mainchar/slime.png" id="2_sugp2"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_0wfyh"]
+atlas = ExtResource("2_sugp2")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sugp2"]
+atlas = ExtResource("2_sugp2")
+region = Rect2(128, 0, 128, 128)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_smehm"]
 atlas = ExtResource("2_sugp2")
 region = Rect2(512, 0, 128, 128)
@@ -53,6 +61,17 @@ region = Rect2(384, 0, 128, 128)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_uvdhw"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0wfyh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sugp2")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_smehm")
@@ -108,7 +127,8 @@ script = ExtResource("1_0wfyh")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1985114609]
 sprite_frames = SubResource("SpriteFrames_uvdhw")
-animation = &"walk"
+animation = &"idle"
+frame_progress = 0.028619323
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=473592851]
 position = Vector2(-6, -4)

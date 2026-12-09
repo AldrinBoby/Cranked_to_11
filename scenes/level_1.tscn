@@ -2,8 +2,16 @@
 
 [ext_resource type="PackedScene" uid="uid://be8qbmt0fe144" path="res://scenes/player.tscn" id="1_014kd"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uvdhw"]
+bg_color = Color(0.4738767, 0.6477574, 0.52659667, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uvdhw"]
-size = Vector2(1718, 332)
+size = Vector2(1718, 74)
 
 [node name="level1" type="Node2D" unique_id=1349506315]
 
@@ -15,8 +23,15 @@ color = Color(0, 0.69431204, 0.8238427, 1)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=911425734]
 
+[node name="Panel" type="Panel" parent="StaticBody2D" unique_id=660004796]
+offset_left = -216.0
+offset_top = 582.0
+offset_right = 1463.0
+offset_bottom = 667.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_uvdhw")
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=571500689]
-position = Vector2(635, 634)
+position = Vector2(614, 624)
 shape = SubResource("RectangleShape2D_uvdhw")
 
 [node name="player" parent="." unique_id=811449083 instance=ExtResource("1_014kd")]

@@ -1,6 +1,7 @@
 extends CharacterBody2D
 @onready var b: CharacterBody2D = $"../1b"
 @onready var a: CharacterBody2D = $"../1a"
+@onready var blob: AnimatedSprite2D = $AnimatedSprite2D
 
 
 const SPEED = 300.0
@@ -49,6 +50,14 @@ func _physics_process(delta: float) -> void:
 		velocity.x = direction * SPEED
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
+	if velocity.x > 0 and !split and blob.animation_changed:
+		blob.play("walk")
+	elif velocity.x < 0 and !split and blob.animation_changed:
+		blob.play("walk")
+		blob.flip_h=true
+	elif blob.animation != "split":
+		blob.play("idle")
+		
 	if direction == 1:
 		$AnimatedSprite2D.flip_h = false
 	elif direction == -1:
