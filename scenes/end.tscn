@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cytmsje767ay8"]
+
+[ext_resource type="Texture2D" uid="uid://dns1ysge8547x" path="res://assets/mainchar/button,piston,spike.png" id="1_mwn6m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uvdhw"]
+size = Vector2(16, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gj32w"]
+atlas = ExtResource("1_mwn6m")
+region = Rect2(154, 69, 12, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uvdhw"]
+atlas = ExtResource("1_mwn6m")
+region = Rect2(126, 67, 20, 36)
+
+[node name="end" type="Node2D" unique_id=162619431]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1625739119]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=768779416]
+position = Vector2(0, -2.5)
+shape = SubResource("RectangleShape2D_uvdhw")
+
+[node name="inside" type="Sprite2D" parent="." unique_id=54156200]
+position = Vector2(-2, 1)
+texture = SubResource("AtlasTexture_gj32w")
+
+[node name="outline" type="Sprite2D" parent="." unique_id=1534595122]
+texture = SubResource("AtlasTexture_uvdhw")

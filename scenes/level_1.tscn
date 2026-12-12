@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://be8qbmt0fe144" path="res://scenes/player.tscn" id="1_014kd"]
 [ext_resource type="PackedScene" uid="uid://bqkqfx8uhk3ea" path="res://scenes/spike.tscn" id="4_5xbjy"]
 [ext_resource type="PackedScene" uid="uid://bfh60o4kt0th5" path="res://scenes/button.tscn" id="5_4nkto"]
+[ext_resource type="Texture2D" uid="uid://dns1ysge8547x" path="res://assets/mainchar/button,piston,spike.png" id="5_fcfvj"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uvdhw"]
 bg_color = Color(0.4738767, 0.6477574, 0.52659667, 1)
@@ -24,6 +25,17 @@ size = Vector2(184, 95)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b0vqq"]
 size = Vector2(60, 287)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pa8r4"]
+size = Vector2(16, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uvdhw"]
+atlas = ExtResource("5_fcfvj")
+region = Rect2(126, 67, 20, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gj32w"]
+atlas = ExtResource("5_fcfvj")
+region = Rect2(154, 69, 12, 34)
 
 [sub_resource type="Animation" id="Animation_5xbjy"]
 length = 0.001
@@ -154,8 +166,26 @@ position = Vector2(367, 440.00003)
 scale = Vector2(1.5, 1.5)
 area = 1
 
+[node name="end" type="Node2D" parent="." unique_id=162619431]
+position = Vector2(1127, 494)
+scale = Vector2(5, 5)
+
+[node name="Area2D" type="Area2D" parent="end" unique_id=1625739119]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="end/Area2D" unique_id=768779416]
+position = Vector2(0, -2.5)
+shape = SubResource("RectangleShape2D_pa8r4")
+
+[node name="outline" type="Sprite2D" parent="end" unique_id=1534595122]
+scale = Vector2(0.99999994, 0.99999994)
+texture = SubResource("AtlasTexture_uvdhw")
+
+[node name="inside" type="Sprite2D" parent="end" unique_id=54156200]
+position = Vector2(-2, 1)
+texture = SubResource("AtlasTexture_gj32w")
+
 [node name="player" parent="." unique_id=811449083 instance=ExtResource("1_014kd")]
-position = Vector2(58, 530)
+position = Vector2(46, 551)
 scale = Vector2(0.8, 0.8)
 
 [node name="spike" parent="." unique_id=1260956575 instance=ExtResource("4_5xbjy")]
