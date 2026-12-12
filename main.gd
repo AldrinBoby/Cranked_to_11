@@ -2,6 +2,7 @@ extends CharacterBody2D
 @onready var b: CharacterBody2D = $"../1b"
 @onready var a: CharacterBody2D = $"../1a"
 @onready var blob: AnimatedSprite2D = $AnimatedSprite2D
+@onready var animated_button: AnimatedSprite2D = $"../../cranker/AnimatedSprite2D"
 
 
 const SPEED = 300.0
@@ -12,14 +13,6 @@ var button_state = 0
 @onready var apir: Marker2D = $apir
 @onready var bmark: Marker2D = $bmark
 
-func _ready() -> void:
-	Global.button_clicked.connect(_on_button_clicked)
-
-func _on_button_clicked(value:int):
-	if value == 1:
-		button_state = 1
-	if value == 2:
-		button_state = 2
 	
 	
 func _physics_process(delta: float) -> void:
@@ -34,7 +27,8 @@ func _physics_process(delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction := Input.get_axis("a", "d")
-	if button_state==1 and !split :
+	if Input.is_action_just_pressed("e") and !split :
+		animated_button.play("on")
 		split=true
 		
 		$AnimatedSprite2D.play("split")
@@ -44,7 +38,9 @@ func _physics_process(delta: float) -> void:
 		a.global_position = apir.global_position
 		b.global_position = apir.global_position
 
-	if a.global_position.distance_to(b.global_position) <= 60 and button_state==2 and split:
+	if a.global_position.distance_to(b.global_position) <= 60 and Input.is_action_just_pressed("e") and split:
+		
+		animated_button.play_backwards("on")
 		split= false
 		slin.show()
 		global_position = a.global_position

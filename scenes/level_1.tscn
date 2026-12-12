@@ -5,7 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://bqkqfx8uhk3ea" path="res://scenes/spike.tscn" id="4_5xbjy"]
 [ext_resource type="PackedScene" uid="uid://bfh60o4kt0th5" path="res://scenes/button.tscn" id="5_4nkto"]
 [ext_resource type="Texture2D" uid="uid://dns1ysge8547x" path="res://assets/mainchar/button,piston,spike.png" id="5_fcfvj"]
-[ext_resource type="PackedScene" uid="uid://c4f5pto0xjxxd" path="res://scenes/cranker.tscn" id="6_fcfvj"]
+[ext_resource type="Script" uid="uid://dc78ns1ci870e" path="res://scripts/cranker.gd" id="6_pa8r4"]
+[ext_resource type="Texture2D" uid="uid://i6j2ubgp0yqw" path="res://assets/mainchar/cranker.png" id="7_15mv3"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uvdhw"]
 bg_color = Color(0.20392157, 0.2, 0.35686275, 1)
@@ -91,6 +92,97 @@ _data = {
 &"dead": SubResource("Animation_4nkto"),
 &"restart": SubResource("Animation_fcfvj")
 }
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ywsr"]
+atlas = ExtResource("7_15mv3")
+region = Rect2(0, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nsnkl"]
+atlas = ExtResource("7_15mv3")
+region = Rect2(64, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f6oxv"]
+atlas = ExtResource("7_15mv3")
+region = Rect2(128, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x1bky"]
+atlas = ExtResource("7_15mv3")
+region = Rect2(192, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ws7sn"]
+atlas = ExtResource("7_15mv3")
+region = Rect2(256, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nykup"]
+atlas = ExtResource("7_15mv3")
+region = Rect2(320, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hieax"]
+atlas = ExtResource("7_15mv3")
+region = Rect2(384, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_82m3r"]
+atlas = ExtResource("7_15mv3")
+region = Rect2(448, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tjidc"]
+atlas = ExtResource("7_15mv3")
+region = Rect2(512, 0, 64, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uvdhw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ywsr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nsnkl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f6oxv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x1bky")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ws7sn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nykup")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hieax")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_82m3r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tjidc")
+}],
+"loop": 0,
+"name": &"on",
+"speed": 14.0
+}]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e3sih"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_color = Color(0.8, 0.8, 0.8, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ywsr"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_color = Color(0.8, 0.8, 0.8, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nsnkl"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_color = Color(0.8, 0.8, 0.8, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c3e85"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_color = Color(0.8, 0.8, 0.8, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f6oxv"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_color = Color(0.8, 0.8, 0.8, 0)
 
 [node name="level1" type="Node2D" unique_id=1349506315]
 
@@ -203,9 +295,27 @@ color = Color(0, 0, 0, 0)
 [node name="AnimationPlayer" type="AnimationPlayer" parent="ColorRect2" unique_id=1750927932]
 libraries/ = SubResource("AnimationLibrary_fcfvj")
 
-[node name="cranker" parent="." unique_id=1170733623 instance=ExtResource("6_fcfvj")]
+[node name="cranker" type="Control" parent="." unique_id=1170733623]
+layout_mode = 3
+anchors_preset = 0
 offset_left = 1059.0
 offset_top = 45.0
 offset_right = 1059.0
 offset_bottom = 45.0
 scale = Vector2(3, 3)
+script = ExtResource("6_pa8r4")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="cranker" unique_id=1292162210]
+sprite_frames = SubResource("SpriteFrames_uvdhw")
+animation = &"on"
+
+[node name="Button" type="Button" parent="cranker/AnimatedSprite2D" unique_id=944380259]
+offset_left = -16.0
+offset_top = -14.0
+offset_right = 30.0
+offset_bottom = 14.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_e3sih")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8ywsr")
+theme_override_styles/hover = SubResource("StyleBoxFlat_nsnkl")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_c3e85")
+theme_override_styles/focus = SubResource("StyleBoxFlat_f6oxv")
