@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://bqkqfx8uhk3ea"]
+
+[ext_resource type="Script" uid="uid://c8g8ydeaqw2s1" path="res://scripts/spike.gd" id="1_7a7y0"]
+[ext_resource type="Texture2D" uid="uid://dns1ysge8547x" path="res://assets/mainchar/button,piston,spike.png" id="1_ljd5v"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uvdhw"]
+atlas = ExtResource("1_ljd5v")
+region = Rect2(67, 79, 38, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uvdhw"]
+size = Vector2(36, 3)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gj32w"]
+size = Vector2(33.5, 16)
+
+[node name="spike" type="Node2D" unique_id=1260956575]
+script = ExtResource("1_7a7y0")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=740660244]
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=456915511]
+texture = SubResource("AtlasTexture_uvdhw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1953705133]
+position = Vector2(0, 7.5)
+shape = SubResource("RectangleShape2D_uvdhw")
+
+[node name="Area2D" type="Area2D" parent="StaticBody2D" unique_id=1114857594]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D/Area2D" unique_id=68259241]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_gj32w")
+
+[connection signal="body_entered" from="StaticBody2D/Area2D" to="." method="_on_area_2d_body_entered"]

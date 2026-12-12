@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dwjja5y6gka11" path="res://scenes/piston.tscn" id="1_5xbjy"]
 [ext_resource type="PackedScene" uid="uid://be8qbmt0fe144" path="res://scenes/player.tscn" id="1_014kd"]
+[ext_resource type="PackedScene" uid="uid://bqkqfx8uhk3ea" path="res://scenes/spike.tscn" id="4_5xbjy"]
 [ext_resource type="PackedScene" uid="uid://bfh60o4kt0th5" path="res://scenes/button.tscn" id="5_4nkto"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uvdhw"]
@@ -21,13 +22,70 @@ size = Vector2(316, 37)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_da1iy"]
 size = Vector2(184, 95)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b0vqq"]
+size = Vector2(60, 287)
+
+[sub_resource type="Animation" id="Animation_5xbjy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_4nkto"]
+resource_name = "dead"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.23, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_fcfvj"]
+resource_name = "restart"
+length = 0.39999999999999997
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fcfvj"]
+_data = {
+&"RESET": SubResource("Animation_5xbjy"),
+&"dead": SubResource("Animation_4nkto"),
+&"restart": SubResource("Animation_fcfvj")
+}
+
 [node name="level1" type="Node2D" unique_id=1349506315]
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1646867624]
-offset_left = -530.99994
-offset_top = -450.99997
-offset_right = -366.67023
-offset_bottom = -343.40973
+offset_left = -536.0
+offset_top = -495.0
+offset_right = -371.6703
+offset_bottom = -387.40976
 scale = Vector2(14.434394, 14.434394)
 color = Color(0, 0.69431204, 0.8238427, 1)
 
@@ -61,6 +119,20 @@ offset_right = 507.0
 offset_bottom = 495.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_uvdhw")
 
+[node name="Panel4" type="Panel" parent="StaticBody2D" unique_id=1056031759]
+offset_left = 593.0
+offset_top = 226.0
+offset_right = 653.0
+offset_bottom = 513.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_uvdhw")
+
+[node name="Panel5" type="Panel" parent="StaticBody2D" unique_id=518833251]
+offset_left = 652.0
+offset_top = 226.0
+offset_right = 1177.0
+offset_bottom = 297.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_uvdhw")
+
 [node name="floor" type="CollisionShape2D" parent="StaticBody2D" unique_id=571500689]
 position = Vector2(614, 619)
 shape = SubResource("RectangleShape2D_uvdhw")
@@ -73,6 +145,10 @@ shape = SubResource("RectangleShape2D_gj32w")
 position = Vector2(415, 536.5)
 shape = SubResource("RectangleShape2D_da1iy")
 
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=437424686]
+position = Vector2(623, 369.5)
+shape = SubResource("RectangleShape2D_b0vqq")
+
 [node name="button1" parent="." unique_id=1479509949 instance=ExtResource("5_4nkto")]
 position = Vector2(367, 440.00003)
 scale = Vector2(1.5, 1.5)
@@ -81,3 +157,17 @@ area = 1
 [node name="player" parent="." unique_id=811449083 instance=ExtResource("1_014kd")]
 position = Vector2(58, 530)
 scale = Vector2(0.8, 0.8)
+
+[node name="spike" parent="." unique_id=1260956575 instance=ExtResource("4_5xbjy")]
+position = Vector2(851, 555)
+scale = Vector2(3, 3)
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=511588913]
+offset_left = -285.0
+offset_top = -248.0
+offset_right = 1704.0
+offset_bottom = 800.0
+color = Color(0, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ColorRect2" unique_id=1750927932]
+libraries/ = SubResource("AnimationLibrary_fcfvj")
