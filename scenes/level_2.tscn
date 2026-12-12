@@ -4,8 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://dwjja5y6gka11" path="res://scenes/piston.tscn" id="1_ne2mo"]
 [ext_resource type="PackedScene" uid="uid://bfh60o4kt0th5" path="res://scenes/button.tscn" id="2_6cvei"]
 [ext_resource type="Texture2D" uid="uid://dns1ysge8547x" path="res://assets/mainchar/button,piston,spike.png" id="3_que50"]
+[ext_resource type="Script" uid="uid://cnkl5x7e47r4i" path="res://scenes/end.gd" id="4_que50"]
 [ext_resource type="Script" uid="uid://dc78ns1ci870e" path="res://scripts/cranker.gd" id="6_172wr"]
 [ext_resource type="Texture2D" uid="uid://i6j2ubgp0yqw" path="res://assets/mainchar/cranker.png" id="7_g2hoc"]
+[ext_resource type="AudioStream" uid="uid://rxvjlh3cdr5" path="res://assets/sounds/Random.wav" id="8_6cvei"]
 [ext_resource type="AudioStream" uid="uid://bdqvca557cxgv" path="res://assets/sounds/lnplusmusic-funky-funky-music-611903.mp3" id="8_fldb1"]
 [ext_resource type="PackedScene" uid="uid://b5crsqecmwbk3" path="res://scenes/in.tscn" id="9_6cvei"]
 
@@ -50,6 +52,42 @@ region = Rect2(126, 67, 20, 36)
 [sub_resource type="AtlasTexture" id="AtlasTexture_gj32w"]
 atlas = ExtResource("3_que50")
 region = Rect2(154, 69, 12, 34)
+
+[sub_resource type="Animation" id="Animation_que50"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_hey2k"]
+resource_name = "on"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_172wr"]
+_data = {
+&"RESET": SubResource("Animation_que50"),
+&"on": SubResource("Animation_hey2k")
+}
 
 [sub_resource type="Animation" id="Animation_5xbjy"]
 length = 0.001
@@ -319,6 +357,11 @@ position = Vector2(493.00003, 27)
 scale = Vector2(3, -3)
 area = 2
 
+[node name="button3" parent="." unique_id=1606013375 instance=ExtResource("2_6cvei")]
+position = Vector2(117, 108)
+scale = Vector2(2, 2)
+area = 3
+
 [node name="out" type="Node2D" parent="." unique_id=1353343213]
 position = Vector2(15, 60.00003)
 rotation = 3.1415927
@@ -332,8 +375,10 @@ texture = SubResource("AtlasTexture_que50")
 texture = SubResource("AtlasTexture_hey2k")
 
 [node name="end" type="Node2D" parent="." unique_id=162619431]
+modulate = Color(1, 1, 1, 0)
 position = Vector2(1127, 494)
 scale = Vector2(5, 5)
+script = ExtResource("4_que50")
 
 [node name="Area2D" type="Area2D" parent="end" unique_id=1625739119]
 
@@ -348,6 +393,9 @@ texture = SubResource("AtlasTexture_uvdhw")
 [node name="inside" type="Sprite2D" parent="end" unique_id=54156200]
 position = Vector2(-2, 1)
 texture = SubResource("AtlasTexture_gj32w")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="end" unique_id=1677907428]
+libraries/ = SubResource("AnimationLibrary_172wr")
 
 [node name="player" parent="." unique_id=811449083 instance=ExtResource("1_3bmlt")]
 position = Vector2(46, 548)
@@ -408,6 +456,10 @@ texture = SubResource("AtlasTexture_hey2k")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="in2" unique_id=88021553]
 libraries/ = SubResource("AnimationLibrary_que50")
 
+[node name="portalsound" type="AudioStreamPlayer2D" parent="in2" unique_id=1071002556]
+stream = ExtResource("8_6cvei")
+volume_db = 18.467
+
 [node name="in" parent="." unique_id=1565039885 instance=ExtResource("9_6cvei")]
 position = Vector2(600, 173)
 
@@ -416,3 +468,5 @@ position = Vector2(11, 64)
 scale = Vector2(4, 4)
 texture = SubResource("AtlasTexture_b0vqq")
 flip_h = true
+
+[connection signal="body_entered" from="end/Area2D" to="end" method="_on_area_2d_body_entered"]

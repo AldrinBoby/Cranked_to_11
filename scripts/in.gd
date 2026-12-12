@@ -14,5 +14,6 @@ func _process(delta: float) -> void:
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body == main:
 		if Global.on_portal:
+			
 			main.position.y=-580
 			main.position.x=-100

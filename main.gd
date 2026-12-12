@@ -17,7 +17,6 @@ var button_state = 0
 	
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
-	print(position)
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
