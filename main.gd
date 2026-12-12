@@ -45,7 +45,7 @@ func _physics_process(delta: float) -> void:
 		$AnimatedSprite2D.play_backwards("split")
 		await $AnimatedSprite2D.animation_finished
 
-	print(split)
+
 	if direction:
 		velocity.x = direction * SPEED
 	else:

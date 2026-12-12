@@ -1,24 +1,46 @@
 [gd_scene format=3 uid="uid://dwjja5y6gka11"]
 
+[ext_resource type="Script" uid="uid://cwmtarqc20w4d" path="res://scripts/piston.gd" id="1_8y48j"]
 [ext_resource type="Texture2D" uid="uid://dns1ysge8547x" path="res://assets/mainchar/button,piston,spike.png" id="1_ei3h4"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gj32w"]
 atlas = ExtResource("1_ei3h4")
 region = Rect2(12, 12, 40, 132)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uvdhw"]
+size = Vector2(80, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gj32w"]
+size = Vector2(58, 29)
+
 [sub_resource type="Animation" id="Animation_ei3h4"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/path = NodePath("piston:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(1, 15)]
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_vnmsg"]
+resource_name = "down"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("piston:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 122)]
 }
 
 [sub_resource type="Animation" id="Animation_8y48j"]
@@ -26,32 +48,47 @@ resource_name = "up"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/path = NodePath("piston:position")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(1, 15), Vector2(1, -116)]
+"values": [Vector2(0, 0), Vector2(0, -116)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_vnmsg"]
 _data = {
 &"RESET": SubResource("Animation_ei3h4"),
+&"down": SubResource("Animation_vnmsg"),
 &"up": SubResource("Animation_8y48j")
 }
 
 [node name="piston" type="Node2D" unique_id=728309389]
+script = ExtResource("1_8y48j")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=795066625]
+[node name="piston" type="StaticBody2D" parent="." unique_id=965283904]
+
+[node name="Sprite2D" type="Sprite2D" parent="piston" unique_id=795066625]
 position = Vector2(1, 15)
 scale = Vector2(2, 2)
 texture = SubResource("AtlasTexture_gj32w")
 
+[node name="CollisionShape2D" type="CollisionShape2D" parent="piston" unique_id=1600191889]
+position = Vector2(1, -112)
+shape = SubResource("RectangleShape2D_uvdhw")
+
+[node name="Area2D" type="Area2D" parent="piston" unique_id=1805044322]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="piston/Area2D" unique_id=1597524653]
+position = Vector2(0, -122)
+shape = SubResource("RectangleShape2D_gj32w")
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=312596749]
 libraries/ = SubResource("AnimationLibrary_vnmsg")
-autoplay = &"up"
 
 [node name="Node" type="Node2D" parent="." unique_id=874280902]
 position = Vector2(0, -248)
+
+[connection signal="body_entered" from="piston/Area2D" to="." method="_on_area_2d_body_entered"]
