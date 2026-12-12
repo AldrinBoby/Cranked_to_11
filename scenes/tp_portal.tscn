@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://cva1wwxfdv6p6"]
+
+[ext_resource type="Texture2D" uid="uid://dns1ysge8547x" path="res://assets/mainchar/button,piston,spike.png" id="1_3txlk"]
+[ext_resource type="Script" uid="uid://ccreqvyan37wy" path="res://tp_portal.gd" id="1_v3iuo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6cvei"]
+size = Vector2(16, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_que50"]
+atlas = ExtResource("1_3txlk")
+region = Rect2(154, 69, 12, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hey2k"]
+atlas = ExtResource("1_3txlk")
+region = Rect2(126, 67, 20, 36)
+
+[node name="tp_portal" type="Node2D" unique_id=728292525]
+script = ExtResource("1_v3iuo")
+
+[node name="in" type="Node2D" parent="." unique_id=162619431]
+position = Vector2(171, 27)
+
+[node name="Area2D" type="Area2D" parent="in" unique_id=1625739119]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="in/Area2D" unique_id=768779416]
+position = Vector2(0, -2.5)
+shape = SubResource("RectangleShape2D_6cvei")
+
+[node name="inside" type="Sprite2D" parent="in" unique_id=54156200]
+position = Vector2(-2, 1)
+texture = SubResource("AtlasTexture_que50")
+
+[node name="outline" type="Sprite2D" parent="in" unique_id=1534595122]
+texture = SubResource("AtlasTexture_hey2k")
+
+[node name="out" type="Node2D" parent="." unique_id=1353343213]
+position = Vector2(15, 2)
+scale = Vector2(-1, 1)
+
+[node name="Area2D" type="Area2D" parent="out" unique_id=1353371452]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="out/Area2D" unique_id=1714190824]
+position = Vector2(0, -2.5)
+shape = SubResource("RectangleShape2D_6cvei")
+
+[node name="inside" type="Sprite2D" parent="out" unique_id=509937199]
+position = Vector2(-2, 1)
+texture = SubResource("AtlasTexture_que50")
+
+[node name="outline" type="Sprite2D" parent="out" unique_id=800695853]
+texture = SubResource("AtlasTexture_hey2k")
+
+[connection signal="body_entered" from="in/Area2D" to="." method="_on_area_2d_body_entered"]

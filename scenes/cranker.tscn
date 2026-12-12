@@ -74,7 +74,7 @@ animations = [{
 "speed": 14.0
 }]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uvdhw"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e3sih"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
 border_color = Color(0.8, 0.8, 0.8, 0)
 
@@ -108,7 +108,7 @@ offset_left = -16.0
 offset_top = -14.0
 offset_right = 30.0
 offset_bottom = 14.0
-theme_override_styles/normal = SubResource("StyleBoxFlat_uvdhw")
+theme_override_styles/normal = SubResource("StyleBoxFlat_e3sih")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_8ywsr")
 theme_override_styles/hover = SubResource("StyleBoxFlat_nsnkl")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_c3e85")

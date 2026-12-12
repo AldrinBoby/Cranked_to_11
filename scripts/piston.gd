@@ -22,3 +22,7 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 		times += 1
 		if times <= 1:
 			$AnimationPlayer.play("down")
+	if area == 3 and body == main:
+		$AnimationPlayer.play("push")
+		main.velocity.y = -800
+		$AnimationPlayer.play_backwards("push")

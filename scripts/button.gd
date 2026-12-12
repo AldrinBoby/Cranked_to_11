@@ -23,3 +23,9 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 		if times < 2:
 			piston.play("up")
 			animated_sprite_2d.play("on")
+	if area == 2 and (body==player or body == _1a or body == _1b ):
+		times+=1
+		$"../in2/AnimationPlayer".play("on")
+		Global.on_portal = true
+		if times < 2:
+			animated_sprite_2d.play("on")
