@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 Global="*uid://coeqwc25a37g5"
+GlobalScene="*uid://d4m60qyhs1w0r"
 
 [display]
 

@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://dv1cmnv6jnqiq"]
+
+[ext_resource type="Texture2D" uid="uid://dgl7q2ggmx5m5" path="res://assets/mainchar/end.png" id="1_0bpdh"]
+[ext_resource type="AudioStream" uid="uid://bdqvca557cxgv" path="res://assets/sounds/lnplusmusic-funky-funky-music-611903.mp3" id="2_2ckv8"]
+
+[node name="credits" type="Node2D" unique_id=592970801]
+
+[node name="End" type="Sprite2D" parent="." unique_id=572632213]
+position = Vector2(577, 324)
+texture = ExtResource("1_0bpdh")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1615120397]
+offset_left = 747.0
+offset_top = 301.0
+offset_right = 924.0
+offset_bottom = 407.0
+theme_override_colors/default_color = Color(0.94698256, 0.887464, 0, 1)
+theme_override_colors/font_outline_color = Color(0.2901961, 0.6509804, 0.2901961, 1)
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/normal_font_size = 70
+bbcode_enabled = true
+text = "[shake rate = 1 level=10]won[/shake]"
+horizontal_alignment = 1
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="." unique_id=1615277318]
+offset_left = 698.0
+offset_top = 403.0
+offset_right = 968.0
+offset_bottom = 625.0
+theme_override_colors/default_color = Color(0.94698256, 0.887464, 0, 1)
+theme_override_colors/font_outline_color = Color(0.2901961, 0.6509804, 0.2901961, 1)
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/normal_font_size = 40
+bbcode_enabled = true
+text = "[shake rate = 1 level=10] uhm..  take 2 and leave[/shake]"
+horizontal_alignment = 1
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=955689954]
+stream = ExtResource("2_2ckv8")
+volume_db = 24.0
+autoplay = true

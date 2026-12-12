@@ -34,6 +34,7 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 	if area == 3 and (body==main or body == _1a or body == _1b ):
 		times+=1
 		if times < 2:
+			Global.on_portal2 = true
 			$"../in2/portalsound".playing = 1
 			$"../end/AnimationPlayer".play("on")
 			animated_sprite_2d.play("on")

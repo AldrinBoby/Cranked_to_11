@@ -12,4 +12,6 @@ func _process(delta: float) -> void:
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
-	get_tree().change_scene_to_file("res://scenes/level_1.tscn")
+	if Global.on_portal2:
+		GlobalScene.portal_sfx()
+		get_tree().change_scene_to_file("res://scenes/credits.tscn")

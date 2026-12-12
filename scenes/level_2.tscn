@@ -282,7 +282,7 @@ offset_top = -495.0
 offset_right = -371.6703
 offset_bottom = -387.40976
 scale = Vector2(14.434394, 14.434394)
-color = Color(0.61167437, 0.5683539, 0.91320753, 1)
+color = Color(0.6117647, 0.5686275, 0.9137255, 1)
 
 [node name="piston3" parent="." unique_id=728309389 instance=ExtResource("1_ne2mo")]
 position = Vector2(334, 669)
