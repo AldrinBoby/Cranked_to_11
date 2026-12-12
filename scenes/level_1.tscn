@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://cm7cpf0x88t2j"]
 
+[ext_resource type="VideoStream" uid="uid://dwdldg6gpxj1k" path="res://assets/2026-12-02 21-08-45.ogv" id="1_4nkto"]
+[ext_resource type="PackedScene" uid="uid://dwjja5y6gka11" path="res://scenes/piston.tscn" id="1_5xbjy"]
 [ext_resource type="PackedScene" uid="uid://be8qbmt0fe144" path="res://scenes/player.tscn" id="1_014kd"]
+[ext_resource type="Script" uid="uid://bmowo63i7sgn2" path="res://scripts/1a.gd" id="3_4nkto"]
+[ext_resource type="Texture2D" uid="uid://c38q8rmxmndtn" path="res://assets/mainchar/slime.png" id="4_fcfvj"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uvdhw"]
 bg_color = Color(0.4738767, 0.6477574, 0.52659667, 1)
@@ -13,13 +17,35 @@ border_color = Color(0, 0, 0, 1)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uvdhw"]
 size = Vector2(1718, 74)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_b0vqq"]
+atlas = ExtResource("4_fcfvj")
+region = Rect2(1689, 34, 31, 66)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_014kd"]
+size = Vector2(20, 64)
+
 [node name="level1" type="Node2D" unique_id=1349506315]
 
+[node name="Window" type="Window" parent="." unique_id=1797913129]
+oversampling_override = 1.0
+initial_position = 1
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="Window" unique_id=1874171164]
+offset_right = 40.0
+offset_bottom = 40.0
+stream = ExtResource("1_4nkto")
+autoplay = true
+
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1646867624]
-offset_right = 79.7401
-offset_bottom = 45.03133
+offset_left = -530.99994
+offset_top = -450.99997
+offset_right = -366.67023
+offset_bottom = -343.40973
 scale = Vector2(14.434394, 14.434394)
 color = Color(0, 0.69431204, 0.8238427, 1)
+
+[node name="piston" parent="." unique_id=728309389 instance=ExtResource("1_5xbjy")]
+position = Vector2(144, 690)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=911425734]
 
@@ -35,4 +61,29 @@ position = Vector2(614, 624)
 shape = SubResource("RectangleShape2D_uvdhw")
 
 [node name="player" parent="." unique_id=811449083 instance=ExtResource("1_014kd")]
-position = Vector2(430, 71)
+position = Vector2(58, 530)
+scale = Vector2(0.8, 0.8)
+
+[node name="1a" type="CharacterBody2D" parent="." unique_id=1992201572]
+position = Vector2(113, 547)
+script = ExtResource("3_4nkto")
+
+[node name="Sprite2D" type="Sprite2D" parent="1a" unique_id=371894291]
+position = Vector2(-24, 3)
+texture = SubResource("AtlasTexture_b0vqq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="1a" unique_id=1398777589]
+position = Vector2(-19, 4)
+shape = SubResource("RectangleShape2D_014kd")
+
+[node name="1a2" type="CharacterBody2D" parent="." unique_id=971465094]
+position = Vector2(110, 483)
+script = ExtResource("3_4nkto")
+
+[node name="Sprite2D" type="Sprite2D" parent="1a2" unique_id=334553240]
+position = Vector2(-24, 3)
+texture = SubResource("AtlasTexture_b0vqq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="1a2" unique_id=171463496]
+position = Vector2(-19, 4)
+shape = SubResource("RectangleShape2D_014kd")
