@@ -16,7 +16,8 @@ func _on_button_pressed() -> void:
 	press +=1
 	if press == 1:
 		animated_sprite_2d.play("on")
-	
+		Global.button_clicked.emit(1)
 	if press ==2:
 		animated_sprite_2d.play_backwards("on")
+		Global.button_clicked.emit(2)
 		press=0

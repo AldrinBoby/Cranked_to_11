@@ -114,7 +114,4 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_nsnkl")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_c3e85")
 theme_override_styles/focus = SubResource("StyleBoxFlat_f6oxv")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=2089498151]
-zoom = Vector2(3, 3)
-
 [connection signal="pressed" from="AnimatedSprite2D/Button" to="." method="_on_button_pressed"]

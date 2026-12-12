@@ -5,9 +5,10 @@
 [ext_resource type="PackedScene" uid="uid://bqkqfx8uhk3ea" path="res://scenes/spike.tscn" id="4_5xbjy"]
 [ext_resource type="PackedScene" uid="uid://bfh60o4kt0th5" path="res://scenes/button.tscn" id="5_4nkto"]
 [ext_resource type="Texture2D" uid="uid://dns1ysge8547x" path="res://assets/mainchar/button,piston,spike.png" id="5_fcfvj"]
+[ext_resource type="PackedScene" uid="uid://c4f5pto0xjxxd" path="res://scenes/cranker.tscn" id="6_fcfvj"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uvdhw"]
-bg_color = Color(0.4738767, 0.6477574, 0.52659667, 1)
+bg_color = Color(0.20392157, 0.2, 0.35686275, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
@@ -201,3 +202,10 @@ color = Color(0, 0, 0, 0)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="ColorRect2" unique_id=1750927932]
 libraries/ = SubResource("AnimationLibrary_fcfvj")
+
+[node name="cranker" parent="." unique_id=1170733623 instance=ExtResource("6_fcfvj")]
+offset_left = 1059.0
+offset_top = 45.0
+offset_right = 1059.0
+offset_bottom = 45.0
+scale = Vector2(3, 3)
